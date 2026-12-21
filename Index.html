@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>શેરુભાઈનું સામ્રાજ્ય</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --gold:#f8cb68;--bg:#07090e;--panel:#111722;
+ --muted:#a6adba;--line:#ffffff18;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:#fff;
+ font-family:'Noto Sans Gujarati',sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 80% 10%,#5b3d1c55,transparent 35%),
+ radial-gradient(circle at 10% 65%,#163b4950,transparent 35%);
+}
+#particles{
+ position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:radial-gradient(#f8cb6830 1px,transparent 1px);
+ background-size:48px 48px;
+ opacity:.3;
+}
+header{
+ position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:15px 6%;background:#090c13d9;
+ backdrop-filter:blur(18px);border-bottom:1px solid var(--line);
+}
+.logo{font-weight:900;color:var(--gold);font-size:20px}
+nav{display:flex;gap:22px}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.menu{display:none}
+.hero{
+ min-height:650px;padding:65px 7%;
+ display:grid;grid-template-columns:1fr 1fr;
+ align-items:center;gap:30px;
+}
+.eyebrow{
+ color:var(--gold);letter-spacing:2px;font-size:13px;
+}
+h1{
+ font-size:clamp(42px,6vw,76px);
+ line-height:1.2;margin:18px 0;
+}
+.gold{color:var(--gold)}
+.hero p{color:#bbc2cd;line-height:2;font-size:17px}
+.btn{
+ border:1px solid #f8cb6870;border-radius:12px;
+ padding:13px 22px;background:linear-gradient(120deg,#ffe19a,#b77b20);
+ color:#1a1205;font-family:inherit;font-weight:900;
+ cursor:pointer;transition:.25s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 35px #f8cb6840}
+.btn2{background:#ffffff0b;color:#fff;border:1px solid var(--line)}
+.scene{
+ height:460px;position:relative;display:grid;place-items:center;
+ perspective:1000px;
+}
+.ring{
+ position:absolute;width:390px;height:390px;
+ border:1px solid #f8cb6860;border-radius:50%;
+ transform:rotateX(72deg);
+ animation:rotate 12s linear infinite;
+ box-shadow:0 0 35px #e9b74b25;
+}
+.ring:after{
+ content:"";position:absolute;inset:25px;border:1px dashed #f8cb6840;
+ border-radius:50%;
+}
+@keyframes rotate{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.lion{
+ width:min(410px,90%);height:390px;object-fit:cover;
+ object-position:center;border-radius:48% 48% 20px 20px;
+ border:1px solid #f8cb6880;
+ box-shadow:0 25px 80px #000,0 0 55px #e9b74b30;
+ animation:levitate 4s ease-in-out infinite;
+ transform-style:preserve-3d;
+}
+@keyframes levitate{
+ 0%,100%{transform:translateY(0) rotateY(-5deg)}
+ 50%{transform:translateY(-15px) rotateY(5deg)}
+}
+.float-tag{
+ position:absolute;bottom:15px;right:0;
+ padding:12px 17px;border-radius:14px;
+ background:#171e2bdc;border:1px solid #ffffff20;
+ backdrop-filter:blur(12px);color:var(--gold)
+}
+.section{padding:75px 7%;text-align:center}
+.heading{font-size:34px;margin-bottom:12px}
+.sub{color:var(--muted);margin-bottom:35px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:15px;max-width:1000px;margin:35px auto;
+}
+.glass{
+ background:linear-gradient(145deg,#ffffff0e,#ffffff04);
+ border:1px solid var(--line);border-radius:20px;
+ backdrop-filter:blur(15px);padding:24px;
+ box-shadow:0 15px 40px #0005;
+}
+.stat-label{color:var(--muted);font-size:14px}
+.stat-number{font-size:clamp(22px,3vw,32px);font-weight:900;color:var(--gold);margin-top:10px}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;max-width:1150px;margin:auto;
+}
+.card{
+ text-align:left;position:relative;overflow:hidden;
+ transition:.3s;
+}
+.card:hover{transform:translateY(-9px);border-color:#f8cb6870}
+.card:before{
+ content:"";position:absolute;top:-80px;right:-80px;
+ width:180px;height:180px;border-radius:50%;
+ background:#f8cb6810;filter:blur(5px)
+}
+.icon{font-size:42px}
+.card h3{font-size:23px;margin:12px 0}
+.card p{color:var(--muted);line-height:1.8;min-height:55px}
+.balance{font-size:26px;font-weight:900;color:#77efad;margin:15px 0}
+.actions{display:flex;flex-wrap:wrap;gap:7px}
+.actions button{font-size:12px;padding:10px 12px}
+.joke-box{
+ max-width:750px;margin:auto;padding:38px;
+ border:1px solid #f8cb6860;border-radius:25px;
+ background:linear-gradient(135deg,#211a10,#121722);
+ box-shadow:0 20px 60px #0008;
+}
+.joke-text{font-size:22px;line-height:1.8;color:#ffe2a0}
+.joke-icon{font-size:45px}
+.activity{max-width:750px;margin:25px auto;text-align:left}
+.activity p{padding:13px;border-bottom:1px solid var(--line);color:#c9d1dc}
+footer{
+ text-align:center;padding:45px 15px;
+ border-top:1px solid var(--line);color:var(--muted)
+}
+footer strong{color:var(--gold)}
+.modal{
+ display:none;position:fixed;inset:0;z-index:50;
+ background:#000b;backdrop-filter:blur(8px);
+ align-items:center;justify-content:center;padding:20px;
+}
+.modal.show{display:flex}
+.modal-box{width:min(420px,100%);text-align:center}
+.modal input{
+ width:100%;padding:15px;margin:15px 0;
+ border-radius:12px;background:#080d15;
+ border:1px solid #ffffff30;color:white;font-size:18px;
+}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:45px}
+ .scene{height:390px}.lion{height:340px}
+ .ring{width:310px;height:310px}
+ .cards{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ nav{gap:10px;flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:430px){
+ header{padding:13px 4%}.logo{font-size:16px}
+ nav a{font-size:12px}
+ .section{padding:55px 5%}
+}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+
+<header>
+ <div class="logo">🦁 શેરુ સામ્રાજ્ય</div>
+ <nav>
+  <a href="#home">મુખ્ય પાનું</a>
+  <a href="#wealth">સંપત્તિ</a>
+  <a href="#bosses">શેઠો</a>
+  <a href="#jokes">મસ્તી</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div>
+  <div class="eyebrow">✦ ગુજરાતનું સૌથી મોટું કાલ્પનિક સામ્રાજ્ય ✦</div>
+  <h1>શેઠોનો <span class="gold">શહેનશાહ</span><br>આવી ગયો!</h1>
+  <p>અહીં શેઠાઈ પણ છે, પૈસા પણ છે અને એકબીજાની મજાક ઉડાવવાની કોઈ કમી નથી!</p>
+  <button class="btn" onclick="scrollToBosses()">શેઠોને મળો ↓</button>
+  <button class="btn btn2" onclick="newJoke()">જોક સાંભળો 😂</button>
+ </div>
+ <div class="scene">
+  <div class="ring"></div>
+  <img class="lion"
+   src="https://sherubhai.ai/assets/img/scenes/sheru-bhai-aviators-800.webp"
+   alt="શેરુભાઈ">
+  <div class="float-tag">👑 સામ્રાજ્યના રાજા</div>
+ </div>
+</section>
+
+<section class="section" id="wealth">
+ <div class="eyebrow">સંપત્તિનો હિસાબ</div>
+ <h2 class="heading">💰 શેઠોનું સામ્રાજ્ય</h2>
+ <p class="sub">બધા આંકડા મનોરંજન માટે કાલ્પનિક છે.</p>
+ <div class="stats">
+  <div class="glass">
+   <div class="stat-label">કુલ સંપત્તિ</div>
+   <div class="stat-number" id="total">₹૦</div>
+  </div>
+  <div class="glass">
+   <div class="stat-label">સામ્રાજ્યના શેઠ</div>
+   <div class="stat-number">૦૩</div>
+  </div>
+  <div class="glass">
+   <div class="stat-label">મોટા ધંધા</div>
+   <div class="stat-number">૩૦+</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="bosses">
+ <div class="eyebrow">સામ્રાજ્યના માલિકો</div>
+ <h2 class="heading">👑 ત્રણ મહાન શેઠ</h2>
+ <p class="sub">જેમની વાતો મોટી અને બહાનાં એનાથી પણ મોટાં!</p>
+ <div class="cards" id="cards"></div>
+</section>
+
+<section class="section">
+ <div class="eyebrow">ધંધાની દુનિયા</div>
+ <h2 class="heading">🏢 શેઠોના ધંધા</h2>
+ <div class="cards">
+  <div class="glass card">
+   <div class="icon">🏨</div>
+   <h3>પાલ મહેલ ગ્રુપ</h3>
+   <p>હોટેલ, મહેલ અને શાહી ચાની દુકાનો. ચાનો ભાવ સાંભળીને મહેમાન પાણી પીવા લાગે!</p>
+  </div>
+  <div class="glass card">
+   <div class="icon">🤖</div>
+   <h3>કોડી ટેકનોલોજી</h3>
+   <p>રોબોટ અને કૃત્રિમ બુદ્ધિ. રોબોટ પણ કોડીભાઈને જોઈને રજા માંગે!</p>
+  </div>
+  <div class="glass card">
+   <div class="icon">🚘</div>
+   <h3>શેરુ ઉદ્યોગ</h3>
+   <p>લક્ઝરી ગાડીઓ, શાહી કાફે અને જિમ. પ્રવેશ મફત, પણ અહંકારનો ચાર્જ અલગ!</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="jokes">
+ <div class="eyebrow">હાસ્યનો દરબાર</div>
+ <h2 class="heading">🤣 શેરુભાઈનો રોસ્ટ રૂમ</h2>
+ <div class="joke-box">
+  <div class="joke-icon">🦁</div>
+  <div class="joke-text" id="joke">મારી શાન સામે તો મહેલ પણ ભાડે રહે છે!</div>
+  <br>
+  <button class="btn" onclick="newJoke()">બીજો રોસ્ટ આપો!</button>
+ </div>
+</section>
+
+<section class="section">
+ <h2 class="heading">📜 ધંધાની તાજી હલચલ</h2>
+ <div class="glass activity" id="activity">
+  <p>સામ્રાજ્ય શરૂ થયું. હવે શેઠો તૈયાર છે!</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div style="font-size:35px">🦁</div>
+ <strong>શેરુભાઈનું સામ્રાજ્ય</strong>
+ <p>પૈસા કાલ્પનિક, હાસ્ય અસલી!</p>
+ <p>આ મનોરંજન માટે બનાવેલી કાલ્પનિક દુનિયા છે.</p>
+ <p>શેરુભાઈના પાત્રની છબી માટે શ્રેય: sherubhai.ai</p>
+</footer>
+
+<div class="modal" id="modal">
+ <div class="glass modal-box">
+  <h2 id="modalTitle">પૈસાનો હિસાબ</h2>
+  <p id="modalDesc">રકમ લખો</p>
+  <input id="amount" type="number" min="1" placeholder="રકમ દાખલ કરો">
+  <button class="btn" onclick="confirmMoney()">ખાતામાં ફેરફાર કરો</button>
+  <button class="btn btn2" onclick="closeModal()">બંધ કરો</button>
+ </div>
+</div>
+
+<script>
+const original=[
+ {name:"પાલ શેરુભાઈ",business:"પાલ મહેલ ગ્રુપ",emoji:"🏨",money:1250000,desc:"મહેલોના માલિક, પણ ચા ઉધાર પીવે!"},
+ {name:"કોડી શેરુભાઈ",business:"કોડી ટેકનોલોજી",emoji:"🤖",money:875000,desc:"ટેકનોલોજીનો શેઠ, પણ પોતાનો પાસવર્ડ ભૂલી જાય!"},
+ {name:"શેરુભાઈ",business:"શેરુ ઉદ્યોગ",emoji:"🦁",money:2500000,desc:"સિંહ જેવો દેખાવ, બિલ આવે એટલે શાંત!"}
+];
+let bosses=JSON.parse(localStorage.getItem("sheruBosses")||"null")||original.map(x=>({...x}));
+let selected=-1, direction=1;
+
+const jokes=[
+"પાલભાઈનો ધંધો એટલો મોટો છે કે નફો શોધવા નકશો જોઈએ!",
+"કોડીભાઈનું મગજ કમ્પ્યુટર જેવું છે, પણ ક્યારેક હેંગ થઈ જાય!",
+"શેરુભાઈ કહે છે દુનિયા મારી છે, પણ ઘરનું રિમોટ હજી શોધે છે!",
+"આ ત્રણ શેઠની મીટિંગમાં નિર્ણય ઓછા અને ચા વધારે બને છે!",
+"પૈસા ગણવાનું મશીન મંગાવ્યું, મશીન જ થાકી ગયું!",
+"શેરુભાઈની ગાડીમાં પેટ્રોલ ઓછું અને અહંકાર વધારે છે!",
+"કોડીભાઈએ રોબોટ બનાવ્યો, રોબોટે પહેલો સવાલ પૂછ્યો: પગાર ક્યારે?"
+];
+
+function format(n){
+ return "₹"+Number(n).toLocaleString("en-IN");
+}
+function save(){
+ localStorage.setItem("sheruBosses",JSON.stringify(bosses));
+}
+function render(){
+ document.getElementById("cards").innerHTML=bosses.map((b,i)=>`
+ <article class="glass card">
+  <div class="icon">${b.emoji}</div>
+  <h3>${b.name}</h3>
+  <div class="eyebrow">${b.business}</div>
+  <p>${b.desc}</p>
+  <div class="balance">${format(b.money)}</div>
+  <div class="actions">
+   <button class="btn" onclick="openModal(${i},1)">પૈસા ઉમેરો +</button>
+   <button class="btn btn2" onclick="openModal(${i},-1)">પૈસા વાપરો −</button>
+  </div>
+ </article>`).join("");
+ let total=bosses.reduce((sum,b)=>sum+b.money,0);
+ document.getElementById("total").innerText=format(total);
+}
+function openModal(i,dir){
+ selected=i;direction=dir;
+ document.getElementById("modalTitle").innerText=
+ dir===1?"પૈસા ઉમેરો":"પૈસા વાપરો";
+ document.getElementById("modalDesc").innerText=
+ bosses[i].name+"ના ખાતામાં કેટલી રકમ?";
+ document.getElementById("amount").value="";
+ document.getElementById("modal").classList.add("show");
+}
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+}
+function confirmMoney(){
+ let n=Number(document.getElementById("amount").value);
+ if(!Number.isFinite(n)||n<=0){alert("યોગ્ય રકમ દાખલ કરો!");return}
+ if(direction===-1&&n>bosses[selected].money){
+  alert("શેઠના ખાતામાં આટલા પૈસા નથી!");return;
+ }
+ bosses[selected].money+=n*direction;
+ save();render();
+ addActivity(bosses[selected].name+"ના ખાતામાં "+format(n)+"નો ફેરફાર થયો.");
+ closeModal();
+}
+function addActivity(message){
+ let el=document.getElementById("activity");
+ let p=document.createElement("p");
+ p.textContent="✦ "+message;
+ el.prepend(p);
+}
+function newJoke(){
+ document.getElementById("joke").innerText=
+ jokes[Math.floor(Math.random()*jokes.length)];
+}
+function scrollToBosses(){
+ document.getElementById("bosses").scrollIntoView({behavior:"smooth"});
+}
+render();
+</script>
+</body>
+</html>
